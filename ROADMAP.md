@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap covers the TiG standard and its reference implementation (`tig-lib`). Product roadmaps that use TiG are tracked separately. PC-db is a product, but it is also the first prototype of hosting, so the parts of it that touch the standard are covered here.
+This roadmap covers the TiG standard and its reference implementation (`tig-lib`). Product roadmaps that use TiG are tracked separately.
 
 ## Why prototype with devices?
 
@@ -27,7 +27,7 @@ The first prototypes record the history of **computing devices**: desktops, serv
 | TiG Notary (`tig-notary`) | Server that signs commit hashes it receives from agents by returning signed Git tags. Agents authenticate with their device key, so there are no accounts or API keys, acting as the `Issuer` in `COMMITS.md`. It attests when a commit existed, not whether its contents are true. It stores signatures and keys, not repositories. |
 | Remote | Any Git remote. Hosted storage is out of scope for the prototypes, except a TiG host that its owner runs themselves (see below and the open questions). |
 | TiG host | A service that hosts repositories for accounts. It speaks Git over HTTPS and checks every push against the TiG rules: fast-forward only, commits signed by listed keys, and only TiG paths. It can act as a *custodian* (see `COMMITS.md`), so that a device that loses its key can be re-enrolled, and it moves a repository between accounts when a device is sold. Accounts authorise hosting only: commits are still identified by device keys. Open source and self-hostable. |
-| PC-db client | The Windows client for PC gamers: a service that records a PC's hardware, operating system and graphics driver history (`vocabularies/DEVICE.md`), and a tray app. It works with no server, with any Git remote, or with a TiG host. Its first job is to exercise the TiG host. |
+| Windows client | A service that records a PC's hardware, operating system and graphics driver history (`vocabularies/DEVICE.md`), and a tray app. It works with no server, with any Git remote, or with a TiG host. |
 
 ## Phases
 
@@ -48,10 +48,9 @@ The first prototypes record the history of **computing devices**: desktops, serv
 - Verify signatures across a repository's history.
 - Sample repositories and tests generated from real machines.
 
-### 1b. Windows PCs and hosting (PC-db)
+### 1b. Windows PCs and hosting
 
-A prototype of hosting, key succession and transfer, using Windows gaming PCs. PC-db's own roadmap is kept with the product; this is the
-part that touches the standard.
+A prototype of hosting, key succession and transfer, using Windows PCs.
 
 - Additions to the device vocabulary (`vocabularies/DEVICE.md`): graphics adapters and drivers, Windows sources, and opt-in game and
   benchmark summaries. They are platform-neutral, so a Linux agent can record them too, and macOS, Android and single-board computers
@@ -70,7 +69,7 @@ part that touches the standard.
 
 ### 3. Transfer and sharing
 
-- Specification for transferring ownership, tried out by selling or handing over a prototype device. PC-db's host (phase 1b) tries a transfer between accounts first.
+- Specification for transferring ownership, tried out by selling or handing over a prototype device. The TiG host in phase 1b tries a transfer between accounts first.
 - Sharing a subset of history with a third party (e.g. a repair shop sees only hardware events).
 - Encrypting a subset of history.
 
@@ -89,6 +88,6 @@ Housing, then pets, then health, each once the previous verticals have built tru
 - **Device key lifecycle.** Partly decided: a hosted repository can list a *custodian* that re-enrols a device after it is reimaged and loses its key (see `COMMITS.md`, "Custodians"), and a device that still has its key can rotate it (the old key signs a commit adding the new one, see "Several signers"). A repository that isn't hosted, whose device loses its key, starts a new one. Still open: handing a device on when it is sold (a host can do it for a hosted repository, see phase 1b), and revocation. Signers can be added but never removed, so a lost, compromised or no longer trusted key (e.g. a previous owner's, or a garage the owner stops using) needs a way to be revoked.
 - **Custodian scope.** A custodian can add a key to every repository that lists it, and an added key can then write new events, though never change history that a notary signature already covers. A key per account or per repository would limit the harm if a host is compromised, but each key must then be kept safe. How custodian keys are rotated is also unspecified.
 - **Notary abuse.** With no accounts, anyone can generate a key and request signatures. Rate limiting per key and per IP address is probably enough for the prototype.
-- **Hosted storage needs a business plan.** Hosting repositories, especially evidence files and long telemetry histories, could be expensive and complicated to run. A TiG host run by the person who uses it, as in the PC-db prototype, doesn't raise these questions, since nobody else depends on it. Before offering hosted storage to others we need a business plan covering costs, who pays (owners, manufacturers, a premium tier), retention, and what happens to data if the service shuts down. Until then, TiG Notary signs hashes only, and owners bring their own remote or run their own host.
+- **Hosted storage needs a business plan.** Hosting repositories, especially evidence files and long telemetry histories, could be expensive and complicated to run. A TiG host run by the person who uses it, as in the prototype, doesn't raise these questions, since nobody else depends on it. Before offering hosted storage to others we need a business plan covering costs, who pays (owners, manufacturers, a premium tier), retention, and what happens to data if the service shuts down. Until then, TiG Notary signs hashes only, and owners bring their own remote or run their own host.
 - ~~**State or telemetry?**~~ Decided: telemetry is observed, events are done to the entity, so battery capacity is telemetry and replacing the battery is an event (see `TELEMETRY.md`).
 - ~~**Telemetry volume.**~~ Decided: readings are grouped into append-only chunk files per stream, sized by a per-stream period (see `TELEMETRY.md`).

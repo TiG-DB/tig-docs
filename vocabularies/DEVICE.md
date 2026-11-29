@@ -447,7 +447,7 @@ A gaming PC: a graphics driver updated, found at the next comparison an hour aft
 # events/2026/2026-11-18.c5d2yt.yaml
 time: "2026-11-18T19:40:12Z"
 not_before: "2026-11-18T18:40:12Z"
-source: pc-db 0.1.0
+source: example-agent 0.1.0
 actions:
   - type: upgraded
     changes:
