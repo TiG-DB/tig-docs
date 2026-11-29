@@ -30,13 +30,6 @@ Compose stacks and play are the two things here that describe what the device is
 is largely its services' history, and play because a gaming PC's is largely how its games ran. Both are recorded only when the owner enables
 them, and only what identifies a service and its image, or a title and how it ran, never how either is configured.
 
-### Signers
-
-A device's repository is written by the device itself, so it lists only the device's own keys. A device that loses its key, for instance
-when it is reset, makes a new one. If the repository is hosted, a *custodian* adds it (see `COMMITS.md`, "Custodians"), so the repository
-may list several keys of the same device, one after another, and a custodian. A verifier reports any other signer, since it means
-something other than the device wrote to the repository. Without a custodian, a device that loses its key starts a new repository.
-
 ### Entity and initial state
 
 The agent writes `state/initial.yaml` when it creates the repository. It holds only the entity, whose attributes describe the device as
@@ -532,9 +525,8 @@ standard service account is an open question.
 * **More components.** Memory modules, displays and peripherals. Some need privileges to identify.
 * **Per-action `not_before`.** A change found at a boot is a separate event so that the boot's time stays exact. Should `EVENTS.md` let an
   action narrow the event's time instead?
-* **Reinstalls.** A reinstalled operating system loses the device key. A hosted repository carries on, because a custodian adds the new
-  key (see [Signers](#signers)); one that isn't hosted starts a new repository (see `ROADMAP.md`, "Device key lifecycle"). Should that
-  new repository refer to the old one, and how would a verifier know the claim is genuine?
+* **Reinstalls.** A reinstalled operating system loses the device key, so it starts a new repository (see `ROADMAP.md`, "Device key
+  lifecycle"). Should the new repository refer to the old one?
 * **Other platforms.** macOS, Android and single-board computers need their own sources. Things to settle: drivers that ship only with
   the operating system (so no `driver` item), graphics and memory that are part of one system-on-chip, and fixed storage that reports no
   model or serial number.

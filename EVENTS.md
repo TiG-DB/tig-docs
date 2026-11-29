@@ -281,8 +281,8 @@ A verifier can check:
 
 The rules above are the same for every kind of entity. A vocabulary adds the meaning for one domain: entity attributes, item kinds and
 their attributes and units, event and action types and their extra fields, and the stream names used in `readings`. It may also require
-the signers, e.g. to a device's own keys and custodians for repositories written only by that device. Vocabularies are specified
-separately, starting with `vocabularies/DEVICE.md`; for the others, this is a sketch of what each might cover.
+a single signer, e.g. for repositories written only by a device's own agent. Vocabularies are specified separately, starting with
+`vocabularies/DEVICE.md`; for the others, this is a sketch of what each might cover.
 
 |  | Device | Vehicle | Residence | Person |
 | --- | --- | --- | --- | --- |
