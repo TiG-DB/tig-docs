@@ -22,5 +22,5 @@ The documentation is licensed under [Creative Commons Attribution 4.0 Internatio
 Code examples in the documentation (snippets, schemas, sample YAML and commands) are dedicated to the
 public domain under [CC0 1.0](LICENSE-EXAMPLES), so you can copy them into your own work without attribution.
 
-The code repositories (`libtig`, `tig-cli`, `tig-agent` and others) are licensed under Apache 2.0.
+Associated code repositories (`libtig`, `tig-cli`, `tig-agent` and others) are licensed under Apache 2.0.
 Neither licence grants rights to the TiG names or logos.
