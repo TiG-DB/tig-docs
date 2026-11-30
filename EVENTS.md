@@ -287,7 +287,7 @@ a single signer, e.g. for repositories written only by a device's own agent. Voc
 |  | Device | Vehicle | Residence | Person |
 | --- | --- | --- | --- | --- |
 | Entity attributes | Vendor, model, serial | VIN, make, model, build date | Construction date, type | Date of birth, gender |
-| Item kinds | `firmware`, `cpu`, `memory`, `disk`, `filesystem`, `network`, `os`, `battery` | `tyre`, `fluid`, `filter`, `battery`, `certificate` | `room`, `boiler`, `appliance`, `window`, `certificate` | `condition`, `allergy`, `medication`, `immunisation`, `implant` |
+| Item kinds | `firmware`, `cpu`, `memory`, `disk`, `filesystem`, `gpu`, `driver`, `network`, `os`, `battery` | `tyre`, `fluid`, `filter`, `battery`, `certificate` | `room`, `boiler`, `appliance`, `window`, `certificate` | `condition`, `allergy`, `medication`, `immunisation`, `implant` |
 | Event types | `discovery`, `boot` | `service`, `mot`, `purchase` | `visit`, `survey` | `appointment`, `admission` |
 | Action types | `discovered`, `booted`, `installed`, `removed`, `replaced`, `resized`, `upgraded`, `reconfigured` | `acquired`, `fitted`, `replaced`, `repaired`, `inspected` | `built`, `installed`, `replaced`, `repaired`, `inspected` | `recorded`, `diagnosed`, `resolved`, `prescribed`, `stopped`, `immunised`, `operated` |
 | Readings | Load, memory and filesystem use | `odometer` | Meter readings | Weight, blood pressure |
