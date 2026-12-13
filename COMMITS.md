@@ -66,6 +66,9 @@ A repository may have more than one writer, such as a vehicle owner's app and a 
 
 * A key is added by appending its line to `.tig/allowed_signers`, in a commit signed by a key that is already listed. Each commit is
   checked against the file as it was *before* that commit, so a key can never authorise itself.
+* A repository has exactly one key commit, and every other signer is added after it. A history that adds its own
+  `.tig/allowed_signers` can't be merged in, even by a listed signer, since its key would then sign merges as if it had been added. To
+  bring in another writer, a listed signer first appends its key; the writer then builds on that history.
 * Lines are only ever appended. A key is never removed or changed, so that the commits it signed can still be checked.
 * Whether more than one signer is acceptable depends on the entity. A computer's repository written by its own `tig-agent` should only
   ever list that agent's key, so another key there means something other than the device wrote to it. A car's repository may
@@ -199,7 +202,8 @@ When a key is rotated, the old key is kept with a `valid-before` date and never 
 1. Read the `Issuer` from the tag message and fetch `https://<issuer>/.well-known/tig-public-key`.
 2. Run `git -c gpg.ssh.allowedSignersFile=<file> verify-tag <tag>`.
 3. Confirm that the signing principal matches the `Issuer`, and that the tag's `object` is the commit being checked or one of its descendants.
-4. Find the key commit: the earliest commit that adds `.tig/allowed_signers`. Run
+4. Find the key commit: the commit that adds `.tig/allowed_signers` to a history without one. If more than one commit does, such as
+   the root of an unrelated history merged in, the repository fails verification. Run
    `git -c gpg.ssh.allowedSignersFile=<file> verify-commit <commit>` for it using the file it adds, and for each later commit using the
    file as it was in its parent (for a merge, it must verify against at least one parent's file). Confirm that each commit's file still
    contains every line of its parents' files, and that the tag's `Device` is a principal in the file at the tagged commit. Report any
