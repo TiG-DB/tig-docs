@@ -119,7 +119,7 @@ The summaries directory is for placing non-replicated summary data which, for co
 
 TiG's own metadata about the repository is stored in /.tig. Unlike /summaries it is committed and replicated, as it is needed to interpret and verify the repository. For example:
 
-* /.tig/allowed_signers: the public keys of the devices that sign commits (see COMMITS.md).
+* /.tig/allowed_signers: the public signing keys of the devices that sign commits (see COMMITS.md).
 
 Future versions of the specification may add further files here, such as the version of the TiG format the repository follows.
 

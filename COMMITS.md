@@ -34,16 +34,18 @@ Device: SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s
 | `tagger` | The notary's name, email and signing time | Standard Git identity, with the time in seconds since the UNIX epoch, always `+0000` | TiG Notary <notary@example.com> 1792504800 +0000 |
 | `TiG-Signature` | The signing convention version | Integer | 1 |
 | `Issuer` | The organisation vouching for the signature, which publishes its keys | An Internet hostname, not necessarily the notary's own | example.com |
-| `Device` | The device key that requested the signature | The key's SHA-256 fingerprint, as printed by `ssh-keygen -l` | SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s |
+| `Device` | The device's signing key, which requested the signature | The key's SHA-256 fingerprint, as printed by `ssh-keygen -l` | SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s |
 
 The signature is an [SSH signature](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig) made with an Ed25519
 key in the `git` namespace, i.e. what `git tag -s` produces with `gpg.format=ssh`. It covers every line above it, so the
 commit, the time and the issuer are all signed. Other lines may be added to the message before the signature; they are signed too,
 and must be ignored by readers that don't understand them.
 
-#### Device keys
+#### Signing keys
 
-Each client (e.g. `tig-agent`) generates its own Ed25519 key pair on first run and manages it entirely itself. There are no accounts and nothing is issued by the notary.
+A *signing key* is the key a client signs its commits with. Each client (e.g. `tig-agent`) generates its own, an Ed25519 key pair, on
+first run and manages it entirely itself. There are no accounts and nothing is issued by the notary, whose own keys are separate
+(see [Public keys](#public-keys)).
 
 * The private key never leaves the device and is never stored in the repository.
 * The public key is committed to the repository in `.tig/allowed_signers` (allowed signers format), so that anyone holding the repository can verify its commits.
@@ -58,11 +60,11 @@ Each client (e.g. `tig-agent`) generates its own Ed25519 key pair on first run a
   file in a commit signed by the key it lists, and signs every commit after it. That commit is the repository's *key commit*; in a
   repository created with the file, it is the first commit. History before the key commit is legacy: a notary signature still proves
   it existed by the tag time, but nothing proves which device wrote it.
-* A device key is pseudonymous: it identifies a device, not a person or organisation.
+* A signing key is pseudonymous: it identifies a device, not a person or organisation.
 
 #### Several signers
 
-A repository may have more than one writer, such as a vehicle owner's app and a garage's system, each with its own device key.
+A repository may have more than one writer, such as a vehicle owner's app and a garage's system, each with its own signing key.
 
 * A key is added by appending its line to `.tig/allowed_signers`, in a commit signed by a key that is already listed. Each commit is
   checked against the file as it was *before* that commit, so a key can never authorise itself.
@@ -71,7 +73,7 @@ A repository may have more than one writer, such as a vehicle owner's app and a 
   bring in another writer, a listed signer first appends its key; the writer then builds on that history.
 * Lines are only ever appended. A key is never removed or changed, so that the commits it signed can still be checked.
 * Whether more than one signer is acceptable depends on the entity. A computer's repository written by its own `tig-agent` should only
-  ever list that agent's key, so another key there means something other than the device wrote to it. A car's repository may
+  ever list that agent's signing key, so another key there means something other than the device wrote to it. A car's repository may
   reasonably list the owner's app and several garages. Verifiers report every signer, and a vocabulary (see `EVENTS.md`) may require
   a single one.
 * With several writers, histories can diverge. Writers combine them with merge commits, never by rebasing, since commits that are
@@ -79,9 +81,9 @@ A repository may have more than one writer, such as a vehicle owner's app and a 
 
 #### Signing
 
-1. The client commits locally (signed with its device key), then sends a signing request to the notary. The request contains the full commit hash, the current time and the device's public key, and is itself signed by the device key in the `tig-notary` namespace.
+1. The client commits locally (signed with its signing key), then sends a signing request to the notary. The request contains the full commit hash, the current time and the public part of the signing key, and is itself signed by the signing key in the `tig-notary` namespace.
 2. The notary checks the request signature and that the request time is within a few minutes of its own clock, so requests can't be replayed.
-3. The notary builds the tag object itself, using its own clock for the tag name and `tagger` time, adds the device key's fingerprint as `Device`, signs it and returns the complete tag object.
+3. The notary builds the tag object itself, using its own clock for the tag name and `tagger` time, adds the signing key's fingerprint as `Device`, signs it and returns the complete tag object.
 4. The client verifies the returned tag, then stores it unmodified (e.g. with libgit2's `git_tag_create_from_buffer`).
 
 The notary must never sign a tag object built by a client, otherwise the client could choose the timestamp.
@@ -120,13 +122,13 @@ Key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA...
 | `TiG-Sign-Request` | The protocol version | Integer, `1` |
 | `Object` | The commit to sign | The full hexadecimal commit hash: 40 characters, or 64 in a SHA-256 repository |
 | `Time` | The device's TiG clock when the request was made | RFC 3339 UTC with a `Z` suffix, in whole seconds |
-| `Key` | The device's public key | One line in OpenSSH public key format, Ed25519 only, with no comment |
+| `Key` | The public part of the device's signing key | One line in OpenSSH public key format, Ed25519 only, with no comment |
 
 The signature is an SSH signature in the `tig-notary` namespace made by `Key`, over every byte before `-----BEGIN SSH SIGNATURE-----`.
 For example:
 
 ```sh
-ssh-keygen -Y sign -n tig-notary -f device_key request.txt
+ssh-keygen -Y sign -n tig-notary -f signing_key request.txt
 ```
 
 Unknown lines before the signature are signed too, and the notary ignores them.
@@ -155,7 +157,7 @@ Before storing the tag, the client checks that:
 
 * it is a tag whose `object` is the requested commit, with `type commit`,
 * its name is `tig/sig/` followed by its `tagger` time,
-* `Issuer` is the issuer the client is configured for, and `Device` is the fingerprint of its own key, and
+* `Issuer` is the issuer the client is configured for, and `Device` is the fingerprint of its own signing key, and
 * the signature verifies against the issuer's published keys, or a copy the client holds.
 
 The client then stores the tag as `refs/tags/<tag>`. If that ref already exists, because two signatures were made in the same second,
@@ -221,9 +223,9 @@ This needs nothing beyond standard Git and OpenSSH.
 | Each signer was let in by an earlier one | The commit that added its key, signed by a key already listed | That the earlier signer should have trusted it |
 | That device asked for the notary signature | The `Device` line, which the notary only adds after checking the request signature | |
 
-Because the device's private key is not in the repository, a copy of the repository cannot be continued under the original device's key.
+Because the private part of the signing key is not in the repository, a copy of the repository cannot be continued under the original signing key.
 A cloned or stolen history will show new commits that are unsigned, or signed by a key the notary has never seen for that history.
-This does not hold if the device's key itself is copied, e.g. from a full disk image.
+This does not hold if the signing key itself is copied, e.g. from a full disk image.
 
 #### Display
 

@@ -353,8 +353,8 @@ answer what an owner asks.
 `version` is the program's version, and `score` is its result in `unit` (`points`, `fps`, ...). Whether a higher score is better is up
 to the suite.
 
-A reading records what the agent measured. The device key shows which device recorded it and a notary signature shows when it existed,
-but neither shows that the result wasn't produced or altered some other way.
+A reading records what the agent measured. The device's signing key shows which device recorded it and a notary signature shows when it
+existed, but neither shows that the result wasn't produced or altered some other way.
 
 ### Example
 
@@ -525,8 +525,8 @@ standard service account is an open question.
 * **More components.** Memory modules, displays and peripherals. Some need privileges to identify.
 * **Per-action `not_before`.** A change found at a boot is a separate event so that the boot's time stays exact. Should `EVENTS.md` let an
   action narrow the event's time instead?
-* **Reinstalls.** A reinstalled operating system loses the device key, so it starts a new repository (see `ROADMAP.md`, "Device key
-  lifecycle"). Should the new repository refer to the old one?
+* **Reinstalls.** A reinstalled operating system loses the device's signing key, so it starts a new repository (see `ROADMAP.md`, "Signing
+  key lifecycle"). Should the new repository refer to the old one?
 * **Other platforms.** macOS, Android and single-board computers need their own sources. Things to settle: drivers that ship only with
   the operating system (so no `driver` item), graphics and memory that are part of one system-on-chip, and fixed storage that reports no
   model or serial number.
@@ -535,7 +535,7 @@ standard service account is an open question.
 * **Fast Startup.** On Windows, shutting down with Fast Startup may keep the kernel running, so the next power-on wouldn't be a new `boot`.
   That needs testing, and may mean recording power cycles in their own right (see "Shutdowns").
 * **Factory resets.** What a Windows "Reset this PC", or a phone's factory reset, changes: a new volume serial for `filesystem/root`, a
-  new `kernel`, a lost device key. Whether it should be recorded as one event.
+  new `kernel`, a lost signing key. Whether it should be recorded as one event.
 * **Driver stacks and release numbers.** Which part a graphics `version` names where there are several, such as a Linux kernel module and
   Mesa, and whether to record a maker's own release number such as `560.94`.
 * **Settings that move scores.** Hardware-accelerated GPU scheduling, virtualisation-based security, Resizable BAR, memory profiles (XMP

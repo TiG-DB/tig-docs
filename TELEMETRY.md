@@ -181,7 +181,7 @@ tig_status tig_repository_commit(tig_repository* repository, const char* message
 * `tig_repository_commit` commits everything written since the last commit, after checking the [append-only rule](#append-only-rule).
 * A test clock can be supplied through `tig_options`.
 
-Not yet implemented: correcting the TiG clock by the notary offset, and signing commits with the device key.
+Not yet implemented: correcting the TiG clock by the notary offset, and signing commits with the signing key.
 
 ### Open questions
 

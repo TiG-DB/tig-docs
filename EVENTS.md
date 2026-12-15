@@ -262,7 +262,7 @@ A repository may have several writers, such as a car owner's app and a garage, e
 "Several signers"). Their histories are combined with merge commits, and a merge must leave replay succeeding too. A conflict, such as
 both writers adding the same item, is resolved in the merge like any other Git conflict, by correcting or deleting one side's event.
 
-`by` is a claim: a signature shows which key recorded an event, not that the named garage did the work.
+`by` is a claim: a signature shows which signing key recorded an event, not that the named garage did the work.
 
 ### Verifying
 
@@ -273,7 +273,7 @@ A verifier can check:
    day for dates, which have no timezone.
 3. **Delay.** The gap between an event's time and the earliest signature covering its first version. Backfilled events are normal, but
    verifiers may show them differently from events recorded as they happened, e.g. "recorded 6 years later".
-4. **Corrections.** Every commit that corrected or deleted an event, or the initial state: which key made it, and how long after the
+4. **Corrections.** Every commit that corrected or deleted an event, or the initial state: which signing key made it, and how long after the
    earliest signature covering the original. Corrections are normal, but verifiers may flag those made long afterwards, or by a different
    signer from the one that wrote the event.
 
@@ -362,8 +362,8 @@ paths and applying the checks in [Writing](#writing); replay state to a given ti
 ### Open questions
 
 * **Signer roles.** Any listed signer can add another and write any event. Should a vocabulary limit who records what, e.g. only a
-  clinician's key records a diagnosis? May one signer correct or delete an event that another wrote, such as an owner editing a garage's
-  record? And how is a key tied to the garage or clinic named in `by`?
+  clinician's signing key records a diagnosis? May one signer correct or delete an event that another wrote, such as an owner editing a
+  garage's record? And how is a key tied to the garage or clinic named in `by`?
 * **Items moving between entities.** An engine taken from a donor car, an appliance moved to a new house or a transplanted organ: how the
   `remove` in one repository is linked to the `add` in another.
 * **Ownership.** Buying and selling are events, but owners' names are personal data. Should ownership be recorded in events at all, or only
