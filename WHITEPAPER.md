@@ -75,7 +75,7 @@ Events are the updates to state that happened at a point in time.
 
 ### Telemetry
 
-Telemetry is point-in-time data that does not affect the state of the system, but may be analysed for trends..
+Telemetry is data observed at a point in time that does not affect the state of the system, but may be analysed for trends. It may be recorded as it is sampled, or added later as historical data.
 
 | Vehicular | Residential | Medical |
 | :---- | :---- | :---- |
@@ -103,7 +103,7 @@ Entities will be stored in the following folders
 
 ### Orientation files
 
-Every repository carries `README.md` and `AGENTS.md` in its root. `README.md` tells a human what TiG is and what each folder holds. `AGENTS.md` gives AI agents and scripts the working rules: add events rather than rewrite, never rewrite history, telemetry is append-only, leave evidence and `.tig/allowed_signers` alone, never store secrets.
+Every repository carries `README.md` and `AGENTS.md` in its root. `README.md` tells a human what TiG is and what each folder holds. `AGENTS.md` gives AI agents and scripts the working rules: add events rather than rewrite, never rewrite history, live telemetry is append-only, leave evidence and `.tig/allowed_signers` alone, never store secrets.
 
 These are written, and committed in the first commit, by `libtig` when it creates the repository. Their text is compiled into the library, so creating a repository never needs the network or a template repository to be fetched. Both files are generic: they name no entity. Owners may extend them, and the library never overwrites an existing copy.
 
@@ -125,7 +125,7 @@ Future versions of the specification may add further files here, such as the ver
 
 ## Verification of Commits
 
-Whenever entities in the repository change a git commit is performed. This implicitly timestamps the operation. The authenticity of this timestamp, and the identity of the committer can be strengthened with a simple cryptographic signature.
+Whenever entities in the repository change a git commit is performed. This implicitly timestamps when the data was recorded, which may be long after it happened. The authenticity of this timestamp, and the identity of the committer can be strengthened with a simple cryptographic signature.
 
 Each commit is signed by the device that made it, and a standard Git signed tag pointing at the commit, created by a signing authority (a notary), confirms when it existed. Because a commit's hash covers its history, one signature also covers every earlier commit. See COMMITS.md for the convention.
 

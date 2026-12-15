@@ -12,8 +12,9 @@ evidence/
   2024-03-11-mot-certificate.jpg
 ```
 
-* Evidence files live in `/evidence`. An event, or one of its actions, lists the files that support it in `evidence`, by path (see
-  `EVENTS.md`). One file may support several events, such as a service history that lists every visit.
+* Evidence files live in `/evidence`. An event, one of its actions, or a batch of historical readings lists the files that support it in
+  `evidence`, by path (see `EVENTS.md`, and `TELEMETRY.md`, "Historical readings"). One file may support several events, such as a service
+  history that lists every visit.
 * A file's name is 1 to 100 characters: letters, digits, `.`, `_` and `-`, starting with a letter or digit. Names should say what the
   file is, usually starting with its date, so that a folder listing reads like the timeline: `2024-03-11-invoice.jpg`. Phone and
   scanner file names such as `IMG_0412.JPG` are valid but say little.
@@ -28,18 +29,18 @@ A writer rejects a new evidence file unless:
 * no file of that name is already in the repository, so a path always means the same file, and
 * it is not empty.
 
-Evidence may be added in the same commit as the event that lists it, or in an earlier one (see `EVENTS.md`, "Writing"). Evidence that no
-event lists yet is allowed: a receipt may be photographed before the event is entered.
+Evidence may be added in the same commit as the event or batch that lists it, or in an earlier one (see `EVENTS.md`, "Writing"). Evidence
+that nothing lists yet is allowed: a receipt may be photographed before the event is entered.
 
 ### Evidence never changes
 
 Once a commit contains an evidence file, no later commit changes or removes it. A writer rejects a commit that does. A file that turns
-out to be the wrong one is fixed by adding the right one and correcting the events that list it, saying why in the event's `notes` or the
-commit message.
+out to be the wrong one is fixed by adding the right one and correcting the events and batches that list it, saying why in their `notes` or
+the commit message.
 
-This is stricter than for events, which may be corrected (see `EVENTS.md`, "Corrections"), because an event is a claim and its evidence
-is what a reader checks that claim against. A reader of any past commit sees the evidence as it was then, and a signature over a
-commit covers its evidence.
+This is stricter than for events and historical readings, which may be corrected (see `EVENTS.md`, "Corrections"), because they are claims
+and their evidence is what a reader checks those claims against. A reader of any past commit sees the evidence as it was then, and a
+signature over a commit covers its evidence.
 
 The same rule means a mistake cannot be removed. Git history keeps every version of every file, and rewriting history would invalidate
 signatures (see `COMMITS.md`). A writer, and the person it acts for, should look at what a file shows before adding it, such as an
@@ -47,8 +48,8 @@ invoice with a card number, or a photograph with a location in its metadata.
 
 ### Verifying
 
-A verifier can check, besides what `EVENTS.md` requires, that no commit changes or removes an evidence file that an earlier commit
-contains.
+A verifier can check, besides what `EVENTS.md` and `TELEMETRY.md` require, that no commit changes or removes an evidence file that an
+earlier commit contains.
 
 ### Open questions
 

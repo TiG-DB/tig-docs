@@ -1,8 +1,9 @@
 ## Commits
 
-Each commit to a TiG database should be covered by a cryptographic signature that describes the source and confirms the date it occurred.
-It isn't possible to confirm the absolute "truth" of any event, evidence or telemetry, but we can ensure that timelines haven't
-been tampered with.
+Each commit to a TiG database should be covered by a cryptographic signature that identifies its source and shows that it existed by a
+given date. That date shows when data had been recorded, not when it happened: events and readings carry their own times, which a signature
+doesn't confirm. It isn't possible to confirm the absolute "truth" of any event, evidence or telemetry, but we can ensure that timelines
+haven't been tampered with.
 
 Signatures use Git's standard [signed tags](https://git-scm.com/docs/git-tag), pointing at the signed commit.
 

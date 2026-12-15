@@ -140,9 +140,9 @@ Vocabularies may add fields to events and actions, such as an MOT test's `result
 otherwise ignore them.
 
 **Readings** are telemetry observed during an event, such as the odometer at a service or blood pressure at an appointment. They don't
-change state. They are kept in the event, rather than appended to a stream, because events are often recorded long after they happened and
-a stream only accepts recent readings (see `TELEMETRY.md`, "Writing"). Keys are stream names, and values are a scalar or, for a stream
-with several columns, a map of column to value.
+change state. They are kept in the event, rather than in a stream, because they belong to that occasion: its time, evidence and corrections
+apply to them. Readings that stand on their own go in a stream, live or historical (see `TELEMETRY.md`). Keys are stream names, and values
+are a scalar or, for a stream with several columns, a map of column to value.
 
 #### Times
 
@@ -155,7 +155,10 @@ with several columns, a map of column to value.
 
 Use the most precise form known. Dates have no timezone; instants are UTC, as in telemetry.
 
-Unlike telemetry, events may be written long after they happened: entering a 2018 invoice in 2026 is normal. They must not be dated in
+Times may be before 1970. An event's time is separate from when it was recorded, so the dates of commits and signatures are never set back
+to match it (Git can't record a commit date before 1970).
+
+Unlike live telemetry, events may be written long after they happened: entering a 2018 invoice in 2026 is normal. They must not be dated in
 the future.
 
 `not_before` covers changes that are noticed after the fact. A disk swap found when a computer boots happened at some point after the
