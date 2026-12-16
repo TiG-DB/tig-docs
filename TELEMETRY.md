@@ -1,23 +1,8 @@
 ## Telemetry
 
-Telemetry is point-in-time data that does not change the state of an entity, but may be analysed for trends (see the whitepaper).
-This document describes how telemetry is laid out, written and verified. It is a draft: the API shown is indicative, and
-[Open questions](#open-questions) lists what is still undecided.
+Telemetry is point-in-time data that does not change the state of an entity, but may be analysed for trends (see the whitepaper). This document describes how telemetry is laid out, written and verified.
 
-### Telemetry or state?
-
-> Telemetry is *observed*; events are *done to* the entity.
-
-A value that is measured, even one that changes slowly, is telemetry. A change made to the entity is an event, which updates state.
-
-| Value | Kind | Why |
-| --- | --- | --- |
-| Free disk space | Telemetry | Observed |
-| Battery health | Telemetry | Observed, even though it wears down slowly |
-| Battery replaced | Event | Done to the device |
-| Disk capacity | State | Changed only by an event, such as a disk being replaced |
-
-An agent may *detect* a change from telemetry (e.g. a different disk capacity) and then record the matching event (see `EVENTS.md`).
+This is a draft: the API shown is indicative, and [Open questions](#open-questions) lists what is still undecided.
 
 ### Streams
 

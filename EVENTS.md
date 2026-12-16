@@ -1,8 +1,8 @@
-## Events and state
+## Events
 
-An event is something done to an entity at a point in time: a car's oil changed, a boiler installed, a medicine prescribed, a disk
-replaced. Events are the only way that state changes. This document describes how state and events are laid out, written, replayed and
-verified. It is a draft: [Open questions](#open-questions) lists what is still undecided.
+An event is something done to an entity at a point in time: a car's oil changed, a boiler installed, a medicine prescribed, a disk replaced. Events are the only way that state changes. This document describes how state and events are laid out, written, replayed and verified.
+
+It is a draft: [Open questions](#open-questions) lists what is still undecided.
 
 ### Events, state or telemetry?
 

@@ -1,12 +1,9 @@
 ## Device vocabulary (`tig-device/1`)
 
-This vocabulary describes computing devices, such as desktops, servers, laptops, phones and single-board computers, as recorded by their own agent (e.g. `tig-agent`). It
-adds the meaning that `EVENTS.md` leaves to vocabularies: entity attributes, item kinds, event and action types, and stream names. It is a
+This vocabulary describes computing devices, such as desktops, servers, laptops, phones and single-board computers, as recorded by their own agent (e.g. `tig-agent`). It adds the meaning that `EVENTS.md` leaves to vocabularies: entity attributes, item kinds, event and action types, and stream names. It is a
 draft: [Open questions](#open-questions) lists what is still undecided.
 
-The vocabulary is platform-neutral: every attribute, item and stream in it is meant to be recordable on any platform, though a platform
-may lack some (Windows has no load average, and macOS drivers ship with the operating system). [Linux sources](#linux-sources) and
-[Windows sources](#windows-sources) say where an agent on each finds each value; agents for other platforms, such as macOS, Android and
+The vocabulary is platform-neutral: every attribute, item and stream in it is meant to be recordable on any platform, though a platform may lack some (Windows has no load average, and macOS drivers ship with the operating system). [Linux sources](#linux-sources) and [Windows sources](#windows-sources) say where an agent on each finds each value; agents for other platforms, such as macOS, Android and
 single-board computers, map their own.
 
 ### What is recorded
@@ -26,9 +23,7 @@ A device's repository goes with the device when it is sold or handed on, so it i
 
 Hardware identity is the device's equivalent of a car's VIN. Repositories are not generally public, but they may be shown to a buyer.
 
-Compose stacks and play are the two things here that describe what the device is *used for*. Stacks are recorded because a server's history
-is largely its services' history, and play because a gaming PC's is largely how its games ran. Both are recorded only when the owner enables
-them, and only what identifies a service and its image, or a title and how it ran, never how either is configured.
+Compose stacks and play are the two things here that describe what the device is *used for*. Stacks are recorded because a server's history is largely its services' history, and play because a gaming PC's is largely how its games ran. Both are recorded only when the owner enables them, and only what identifies a service and its image, or a title and how it ran, never how either is configured.
 
 ### Entity and initial state
 
@@ -149,24 +144,16 @@ found that way.
 
 #### Batteries
 
-Batteries that power the device. `design-energy` or `design-charge`, whichever the battery reports, is its capacity when new. Its
-current capacity is telemetry (see `TELEMETRY.md`, "Telemetry or state?").
+Batteries that power the device. `design-energy` or `design-charge`, whichever the battery reports, is its capacity when new. Its current capacity is telemetry (see `DEFINITIONS.md`).
 
 #### Graphics adapters
 
-Adapters that render graphics, integrated or discrete: a laptop may have two, and a phone or single-board computer usually has one that is
-part of its processor. `vendor` is the maker, e.g. as named by the adapter's PCI vendor ID, and `model` is the name the driver or
-firmware reports, e.g. `NVIDIA GeForce RTX 4070`. `memory` is the dedicated video memory in bytes; for an integrated adapter that is what
-the firmware sets aside, and it is left out where the adapter just shares system memory. `hardware` is the adapter's ID in its bus's
-scheme, as for network adapters, e.g. `{ system: pci, value: "10de:2786" }`. For an adapter that has no bus it is the ID its firmware
-gives it (see below), and it is left out where there is none.
+Adapters that render graphics, integrated or discrete: a laptop may have two, and a phone or single-board computer usually has one that is part of its processor. `vendor` is the maker, e.g. as named by the adapter's PCI vendor ID, and `model` is the name the driver or firmware reports, e.g. `NVIDIA GeForce RTX 4070`. `memory` is the dedicated video memory in bytes; for an integrated adapter that is what
+the firmware sets aside, and it is left out where the adapter just shares system memory. `hardware` is the adapter's ID in its bus's scheme, as for network adapters, e.g. `{ system: pci, value: "10de:2786" }`. For an adapter that has no bus it is the ID its firmware gives it (see below), and it is left out where there is none.
 
-Most adapters have no serial number that can be read without the maker's tools, so one replaced by an identical card in the same slot
-isn't detected, as for CPUs. Software renderers, such as Microsoft's basic render driver or Mesa's `llvmpipe`, aren't adapters and aren't
-recorded.
+Most adapters have no serial number that can be read without the maker's tools, so one replaced by an identical card in the same slot isn't detected, as for CPUs. Software renderers, such as Microsoft's basic render driver or Mesa's `llvmpipe`, aren't adapters and aren't recorded.
 
-The identity of an adapter with a PCI bus location is `<vendor ID>:<device ID>:<subsystem ID>\n<bus location>`. Its ID is a hash of that
-text, so every agent writes it the same way: in lowercase hexadecimal, each number padded with zeroes to its full width.
+The identity of an adapter with a PCI bus location is `<vendor ID>:<device ID>:<subsystem ID>\n<bus location>`. Its ID is a hash of that text, so every agent writes it the same way: in lowercase hexadecimal, each number padded with zeroes to its full width.
 
 | Part | Format | Value |
 | --- | --- | --- |
@@ -326,9 +313,7 @@ been seen, and a stream for a container that no longer exists simply stops.
 
 #### Play and benchmarks
 
-Optional, like [Compose stacks](#compose-stacks): an agent records these only when the owner has turned them on, and only the streams
-below. What someone plays describes them rather than the device, so only what identifies the title and how it ran is recorded, never how
-it was configured or what happened in it.
+Optional, like [Compose stacks](#compose-stacks): an agent records these only when the owner has turned them on, and only the streams below. What someone plays describes them rather than the device, so only what identifies the title and how it ran is recorded, never how it was configured or what happened in it.
 
 | Stream | Columns | Unit |
 | --- | --- | --- |

@@ -11,6 +11,10 @@ In short, it is a specification for long-term data storage, with provenance.
 
 For a detailed explanation of the rationale and aspirations see [the white paper](WHITEPAPER.md).
 
+For specifications on how data is stored, see the [definitions](DEFINITIONS.md), [events](EVENTS.md), [telemetry](TELEMETRY.md), [tallies](TALLIES.md) and [evidence](EVIDENCE.md).
+
+For specifications on how to manipulate the repository see (commits)[COMMITS.md].
+
 ## Who is this for?
 
 This is for developers who want to understand the TiG specification and may want to contribute to it. It is also meant be useful to AI agents.

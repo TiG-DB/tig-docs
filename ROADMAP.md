@@ -8,7 +8,7 @@ The first prototypes record the history of **computing devices**: desktops, serv
 
 - **Uncontroversial data.** Hardware specs, OS updates and disk usage carry little personal or regulatory risk, unlike medical or even vehicle data.
 - **Plenty of data, no manual entry.** Devices can report on themselves, so realistic timelines build up quickly without anyone typing in receipts.
-- **Covers every entity type.** Each of the four TiG entities has a natural fit (see below), so the prototypes test the whole model rather than one part of it.
+- **Covers every entity type.** Each of the four basic TiG entities has a natural fit (see below), so the prototypes test the whole model rather than one part of it.
 - **Developers already have the hardware.** Contributors can run a prototype on their own machines on day one.
 - **Real ownership transfers.** Machines get sold, handed down, reimaged and decommissioned, which gives a low-stakes test of transferring a repository.
 
@@ -18,6 +18,8 @@ The first prototypes record the history of **computing devices**: desktops, serv
 | Events | OS upgrade, package install/remove, disk replaced | OS update, app installed, screen or battery replaced |
 | Telemetry | Disk usage, uptime, CPU temperature | Battery health, storage used |
 | Evidence | Purchase invoice, warranty certificate | Receipt, repair shop invoice |
+
+Tallies does not have a natural usage as yet.
 
 ## Components
 
